@@ -1,0 +1,110 @@
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --border-color: #dddddd;
+    --primary: #3498db;
+    --over-limit: #fff5f5; /* Warna highlight untuk limit */
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-main: #f4f4f4;
+    --border-color: #444444;
+    --over-limit: #442222;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.app-container { width: 100%; max-width: 800px; }
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.balance-card { text-align: center; border-top: 5px solid var(--primary); }
+
+/* Fitur Highlight: Limit Over $100 */
+.limit-warning {
+    background-color: var(--over-limit) !important;
+    border-left: 5px solid #e74c3c;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-top: 5px;
+}
+
+.btn-add {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.dashboard { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+
+.theme-toggle-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.theme-toggle-btn:hover {
+    transform: rotate(20deg) scale(1.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.theme-toggle-btn:active {
+    transform: rotate(0deg) scale(0.95);
+}
+
+@media (max-width: 600px) { .dashboard { grid-template-columns: 1fr; } }
